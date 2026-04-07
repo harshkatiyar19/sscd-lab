@@ -1,0 +1,36 @@
+harshkatiyar19@Mac ass7 % nano compound.l
+harshkatiyar19@Mac ass7 % nano compound.y
+harshkatiyar19@Mac ass7 % lex compound.l
+
+harshkatiyar19@Mac ass7 % yacc -d compound.y
+
+xcode-select: error: tool 'bison' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance
+harshkatiyar19@Mac ass7 % cc lex.yy.c y.tab.c -o compound
+
+clang: error: no such file or directory: 'y.tab.c'
+harshkatiyar19@Mac ass7 % flex compound.l
+
+harshkatiyar19@Mac ass7 % bison -d compound.y
+
+harshkatiyar19@Mac ass7 % cc lex.yy.c compound.tab.c -o compound
+
+compound.l:2:10: fatal error: 'y.tab.h' file not found
+    2 | #include "y.tab.h"
+      |          ^~~~~~~~~
+1 error generated.
+harshkatiyar19@Mac ass7 % cc lex.yy.c compound.tab.c -o compound
+
+harshkatiyar19@Mac ass7 % ./compound
+Enter compound statement:
+{
+a=b+c;
+x=y*z;
+}
+Valid compound statement
+{
+a=b+c
+x=y*z;
+}Invalid compound statement
+harshkatiyar19@Mac ass7 % a=b+c
+harshkatiyar19@Mac ass7 % x=y*z;
+harshkatiyar19@Mac ass7 % }

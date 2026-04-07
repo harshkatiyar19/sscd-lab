@@ -1,0 +1,9 @@
+harshkatiyar19@HARSHs-MacBook-Air ass8 % bison -d calculator.y
+flex calculator.l
+cc lex.yy.c calculator.tab.c -o calc -lm
+./calc
+Enter expression:
+0.0001
+Result = 1.00 * 10^-4
+0.2*9
+Result = 1.80 * 10^0

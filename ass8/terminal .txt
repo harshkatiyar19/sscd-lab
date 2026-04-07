@@ -1,0 +1,30 @@
+harshkatiyar19@HARSHs-MacBook-Air lab8 % nano calculator.l
+harshkatiyar19@HARSHs-MacBook-Air lab8 % nano calculator.y
+harshkatiyar19@HARSHs-MacBook-Air lab8 % yacc -d calculator.y
+lex calculator.l
+cc lex.yy.c y.tab.c -o calc
+./calc
+xcode-select: error: tool 'bison' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance
+clang: error: no such file or directory: 'y.tab.c'
+zsh: no such file or directory: ./calc
+harshkatiyar19@HARSHs-MacBook-Air lab8 % yacc -d calculator.y
+
+xcode-select: error: tool 'bison' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance
+harshkatiyar19@HARSHs-MacBook-Air lab8 % bison -d calculator.y
+
+harshkatiyar19@HARSHs-MacBook-Air lab8 % flex calculator.l
+
+harshkatiyar19@HARSHs-MacBook-Air lab8 % cc lex.yy.c calculator.tab.c -o calc
+
+calculator.l:2:10: fatal error: 'y.tab.h' file not found
+    2 | #include "y.tab.h"
+      |          ^~~~~~~~~
+1 error generated.
+harshkatiyar19@HARSHs-MacBook-Air lab8 % cc lex.yy.c calculator.tab.c -o calc
+
+harshkatiyar19@HARSHs-MacBook-Air lab8 % ./calc
+Enter expression:
+5+3*2
+Result = 11
+(10+5)*2
+Result = 30

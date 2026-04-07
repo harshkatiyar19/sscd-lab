@@ -1,0 +1,32 @@
+harshkatiyar19@Mac ass5 % nano lexer.l
+harshkatiyar19@Mac ass5 % flex lexer.l
+harshkatiyar19@Mac ass5 % gcc lex.yy.c -ll -o lexer
+
+harshkatiyar19@Mac ass5 % ./lexer
+Input :
+
+int a = 10;
+if(a > 5){
+    a = a + 1;
+}
+
+Output:
+
+KEYWORD: int
+IDENTIFIER: a
+ASSIGNMENT OPERATOR: =
+NUMBER: 10
+SEPARATOR: ;
+KEYWORD: if
+SEPARATOR: (
+IDENTIFIER: a
+RELATIONAL OPERATOR: >
+NUMBER: 5
+SEPARATOR: )
+SEPARATOR: {
+IDENTIFIER: a
+ASSIGNMENT OPERATOR: =
+IDENTIFIER: a
+ARITHMETIC OPERATOR: +
+NUMBER: 1
+SEPARATOR: ;
